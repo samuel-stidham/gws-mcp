@@ -1,5 +1,16 @@
 # gws-mcp
 
+> [!IMPORTANT]
+> The OAuth app behind this repo is published but **not verified** by Google,
+> and it serves only my own two Google accounts. The consent screen shows the
+> "Google hasn't verified this app" warning by design, and its unverified user
+> cap leaves no room for anyone else. To run this yourself, create your own
+> Google Cloud project and Desktop OAuth client with the same two scopes. The
+> setup section below covers every step, and the account emails come from
+> environment variables, never from code. If enough demand shows up I may put
+> the app through Google's verification process. Open an issue if you want
+> that.
+
 Minimal Google Workspace MCP server for Claude Code. Gmail, Drive, Docs, and
 Sheets across two fixed accounts. Twelve tools, roughly 1,500 schema tokens.
 It replaces `workspace-mcp`, whose same-service surface measured 65 tools and
