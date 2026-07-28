@@ -62,5 +62,6 @@ class TestProtocolRoundTrip:
                 "docs_update",
                 "sheets_read",
                 "sheets_write",
+                "calendar_event_create",
             ]
         )

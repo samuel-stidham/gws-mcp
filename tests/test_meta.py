@@ -24,7 +24,7 @@ class TestStdoutDiscipline:
 class TestSchemaBudget:
     def test_the_full_tool_list_stays_under_the_ceiling(self):
         tools = asyncio.run(server.mcp.list_tools())
-        assert len(tools) <= 12
+        assert len(tools) <= 13
         payload = [
             {"name": t.name, "description": t.description, "inputSchema": t.inputSchema}
             for t in tools

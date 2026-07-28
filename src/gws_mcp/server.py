@@ -1,4 +1,4 @@
-"""gws-mcp stdio server. Twelve tools, two accounts, stderr-only logging."""
+"""gws-mcp stdio server. Thirteen tools, two accounts, stderr-only logging."""
 
 import logging
 import sys
@@ -8,6 +8,7 @@ from mcp.server.fastmcp import FastMCP
 
 from . import docs as docs_api
 from . import drive as drive_api
+from . import gcal as gcal_api
 from . import gmail as gmail_api
 from . import sheets as sheets_api
 from .transport import GoogleSession
@@ -159,6 +160,23 @@ def sheets_write(
 ) -> str:
     """Write values to an A1 range, or append them as new rows."""
     return sheets_api.write(_session(account), spreadsheet_id, a1_range, values, append)
+
+
+@mcp.tool()
+def calendar_event_create(
+    account: Account,
+    summary: str,
+    start: str,
+    end: str = "",
+    description: str = "",
+    recurrence: str = "",
+    reminder_minutes: int = -1,
+    calendar_id: str = "primary",
+) -> str:
+    """Create an event: YYYY-MM-DD start is all-day, RFC3339-with-offset start is timed; recurrence takes an RRULE like FREQ=WEEKLY;INTERVAL=2; reminder_minutes >= 0 sets a popup."""
+    return gcal_api.create_event(
+        _session(account), calendar_id, summary, start, end, description, recurrence, reminder_minutes
+    )
 
 
 def main() -> None:

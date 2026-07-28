@@ -20,6 +20,7 @@ def expected_email(alias: str) -> str:
 SCOPES = [
     "https://www.googleapis.com/auth/gmail.modify",
     "https://www.googleapis.com/auth/drive",
+    "https://www.googleapis.com/auth/calendar.events",
 ]
 
 CLIENT_ID_ENV = "GWS_MCP_GOOGLE_CLIENT_ID"

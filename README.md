@@ -5,14 +5,15 @@
 > and it serves only my own two Google accounts. The consent screen shows the
 > "Google hasn't verified this app" warning by design, and its unverified user
 > cap leaves no room for anyone else. To run this yourself, create your own
-> Google Cloud project and Desktop OAuth client with the same two scopes. The
+> Google Cloud project and Desktop OAuth client with the same three scopes. The
 > setup section below covers every step, and the account emails come from
 > environment variables, never from code. If enough demand shows up I may put
 > the app through Google's verification process. Open an issue if you want
 > that.
 
-Minimal Google Workspace MCP server for Claude Code. Gmail, Drive, Docs, and
-Sheets across two fixed accounts. Twelve tools, roughly 1,500 schema tokens.
+Minimal Google Workspace MCP server for Claude Code. Gmail, Drive, Docs,
+Sheets, and Calendar across two fixed accounts. Thirteen tools, roughly
+1,750 schema tokens.
 It replaces `workspace-mcp`, whose same-service surface measured 65 tools and
 roughly 28,000 tokens.
 
@@ -32,6 +33,7 @@ roughly 28,000 tokens.
 | `docs_update` | Append text or replace all occurrences |
 | `sheets_read` | A1 range in, values out |
 | `sheets_write` | Write or append to an A1 range |
+| `calendar_event_create` | New event, all-day or timed, optional RRULE recurrence and popup reminder |
 
 Every tool takes `account`, an enum of `personal` and `professional`. The
 alias-to-email map comes from `GWS_MCP_PERSONAL_EMAIL` and
@@ -46,7 +48,8 @@ know that the credential could do more than the tools allow.
 
 1. Create a project at https://console.cloud.google.com/projectcreate. The
    string "google" is banned in project IDs and app names.
-2. Enable four APIs: Gmail, Google Drive, Google Docs, Google Sheets.
+2. Enable five APIs: Gmail, Google Drive, Google Docs, Google Sheets,
+   Google Calendar.
 3. Google Auth Platform: External audience, no test users.
 4. Publish to Production immediately. A Testing-status app expires every
    refresh token 7 days after consent.
@@ -81,6 +84,10 @@ uv run gws-mcp-auth professional
 Each run opens a browser. Sign in as the matching account and click through
 Advanced at the unverified-app warning. The CLI verifies the signed-in
 address against the alias and refuses to save a mismatch.
+
+A scope added to `SCOPES` never reaches an already-stored grant. Re-run
+`gws-mcp-auth <alias>` for each account, otherwise the new tool fails
+with an insufficient-scope 403.
 
 Then verify with the live read-only smoke script:
 

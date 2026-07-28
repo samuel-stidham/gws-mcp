@@ -1,7 +1,7 @@
 [project]
 name = "gws-mcp"
 version = "0.1.0"
-description = "Minimal Google Workspace MCP server: Gmail, Drive, Docs, Sheets for two accounts"
+description = "Minimal Google Workspace MCP server: Gmail, Drive, Docs, Sheets, Calendar for two accounts"
 requires-python = ">=3.12"
 dependencies = [
     "mcp>=1.2.0",
