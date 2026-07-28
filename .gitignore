@@ -5,4 +5,24 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 dist/
+
+# OS files
 .DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor and IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Claude Code local state
+.claude/
+
+# Machine-specific agent rules (shared rules stay tracked)
+.agents/rules/antigravity-*
+
+# Local planning workspace, never committed
+projects/
