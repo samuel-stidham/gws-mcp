@@ -1,0 +1,6 @@
+# Copy to .envrc, fill in the emails, then: direnv allow
+export GWS_MCP_PERSONAL_EMAIL="personal-account@example.com"
+export GWS_MCP_PROFESSIONAL_EMAIL="professional-account@example.com"
+
+# Client credentials from safetybox (gwsmcp/ prefix, one unlock per load).
+eval "$(safetybox reveal --prefix gwsmcp --env --format sh --passphrase-file <(secret-get safetybox-passphrase))"
